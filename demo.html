@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b211c">
+  <meta name="description" content="Discover Computer Science and Engineering at Rajshahi University of Engineering & Technology.">
+  <title>Department of CSE | RUET</title>
+  <style>
+    :root {
+      --ink: #17241f;
+      --muted: #6a7771;
+      --green: #17684d;
+      --green-dark: #0b211c;
+      --lime: #c9ef77;
+      --paper: #f7f8f3;
+      --line: #e5e9e1;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: #fff; font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar { background: var(--green-dark); color: #e5eee8; font-size: 12px; }
+    .topbar-inner { height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .topbar p { margin: 0; }
+    .top-links { display: flex; gap: 22px; color: #c7d4cb; }
+    .top-links a:hover { color: var(--lime); }
+
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid #edf0eb; backdrop-filter: blur(12px); }
+    .nav-inner { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .crest { width: 43px; height: 48px; display: grid; place-items: center; color: var(--lime); background: var(--green); clip-path: polygon(0 0,100% 0,100% 74%,50% 100%,0 74%); font-family: var(--serif); font-size: 19px; font-weight: 700; }
+    .brand-copy strong { display: block; font-family: var(--serif); font-size: 17px; letter-spacing: -.3px; }
+    .brand-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: 1.25px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #435149; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); }
+    .nav-links .nav-cta { padding: 12px 17px; color: #fff; background: var(--green); border-radius: 4px; }
+    .nav-links .nav-cta:hover { color: #fff; background: #10563e; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 25px; cursor: pointer; }
+
+    .hero { position: relative; overflow: hidden; min-height: 570px; color: #fff; background: var(--green-dark); }
+    .hero:before { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg,rgba(8,30,24,.98) 0%,rgba(8,30,24,.91) 39%,rgba(8,30,24,.49) 72%,rgba(8,30,24,.28) 100%), url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2000&q=85") center 48% / cover; }
+    .hero:after { position: absolute; right: -130px; bottom: -240px; width: 560px; height: 560px; border: 1px solid rgba(201,239,119,.2); border-radius: 50%; box-shadow: 0 0 0 55px rgba(201,239,119,.035),0 0 0 110px rgba(201,239,119,.025); content: ""; }
+    .hero-content { position: relative; z-index: 1; width: min(1160px, calc(100% - 48px)); min-height: 570px; margin: 0 auto; display: flex; align-items: center; }
+    .hero-copy { max-width: 660px; padding: 68px 0 98px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #d6efaa; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .eyebrow:before { width: 28px; height: 1px; background: var(--lime); content: ""; }
+    h1 { margin: 23px 0 20px; font-family: var(--serif); font-size: clamp(48px, 6.4vw, 78px); font-weight: 400; line-height: 1.02; letter-spacing: -2.6px; }
+    h1 em { color: var(--lime); font-weight: 400; }
+    .hero-copy > p { max-width: 540px; margin: 0; color: #d3ddd6; font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 31px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 3px; font-size: 13px; font-weight: 700; transition: .2s ease; cursor: pointer; }
+    .button-primary { color: #10251c; background: var(--lime); }
+    .button-primary:hover { background: #daf6a5; transform: translateY(-2px); }
+    .button-quiet { color: white; }
+    .button-quiet:hover { color: var(--lime); }
+    .hero-note { position: absolute; right: 0; bottom: 36px; display: flex; align-items: center; gap: 12px; color: #e4ede7; font-size: 11px; letter-spacing: .4px; }
+    .hero-note:before { width: 34px; height: 1px; background: var(--lime); content: ""; }
+
+    .notice { position: relative; z-index: 2; background: var(--lime); }
+    .notice-inner { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .notice-label { display: flex; align-items: center; gap: 11px; color: #29422d; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .notice-text { flex: 1; color: #263b2a; font-size: 13px; }
+    .notice a { color: #23472d; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .notice a:hover { text-decoration: underline; }
+
+    .section { padding: 92px 0; }
+    .section-heading { max-width: 620px; margin-bottom: 40px; }
+    .section-heading .eyebrow { color: var(--green); }
+    .section-heading h2 { margin: 15px 0 13px; font-family: var(--serif); font-size: clamp(34px, 4vw, 49px); font-weight: 400; line-height: 1.12; letter-spacing: -1.2px; }
+    .section-heading p { max-width: 550px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-visual { position: relative; min-height: 385px; background: #e6eee6 url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85") center / cover; }
+    .about-visual:after { position: absolute; right: -16px; bottom: -16px; z-index: -1; width: 74%; height: 74%; border: 1px solid #bdd4c2; content: ""; }
+    .visual-caption { position: absolute; left: 18px; bottom: 18px; padding: 13px 17px; color: #fff; background: var(--green-dark); font-size: 11px; letter-spacing: .6px; }
+    .about-copy .section-heading { margin-bottom: 24px; }
+    .about-copy > p { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; color: var(--green); font-size: 13px; font-weight: 800; }
+    .text-link:hover { gap: 13px; }
+
+    .stats { padding: 34px 0; color: #fff; background: var(--green-dark); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat { padding: 12px 24px; border-right: 1px solid rgba(255,255,255,.15); text-align: center; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; color: var(--lime); font-family: var(--serif); font-size: 37px; font-weight: 400; }
+    .stat span { display: block; margin-top: 4px; color: #d4dfd8; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+    .programs { background: var(--paper); }
+    .heading-row { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
+    .heading-row .section-heading { margin-bottom: 35px; }
+    .program-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .program-card { min-height: 260px; padding: 28px; background: #fff; border: 1px solid var(--line); transition: .25s ease; }
+    .program-card:hover { border-color: #b7cfbd; box-shadow: 0 14px 35px rgba(27,54,38,.08); transform: translateY(-4px); }
+    .program-icon { width: 43px; height: 43px; display: grid; place-items: center; color: var(--green); background: #edf4e9; font-size: 18px; }
+    .program-card h3 { margin: 21px 0 10px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .program-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .card-arrow { display: inline-block; margin-top: 19px; color: var(--green); font-size: 12px; font-weight: 800; }
+
+    .research-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 65px; align-items: center; }
+    .research-image { min-height: 400px; background: #dfe9e3 url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1100&q=85") center / cover; }
+    .research-list { margin-top: 27px; border-top: 1px solid var(--line); }
+    .research-item { display: flex; justify-content: space-between; gap: 15px; padding: 16px 0; border-bottom: 1px solid var(--line); color: #34443b; font-size: 13px; }
+    .research-item span:last-child { color: var(--green); }
+
+    .news { background: var(--paper); }
+    .news-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .news-card { overflow: hidden; background: #fff; border: 1px solid var(--line); }
+    .news-image { height: 190px; background-position: center; background-size: cover; }
+    .news-image.one { background-image: url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"); }
+    .news-image.two { background-image: url("https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"); }
+    .news-image.three { background-image: url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"); filter: saturate(.72); }
+    .news-content { padding: 22px; }
+    .news-date { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+    .news-content h3 { margin: 11px 0 10px; font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.3; }
+    .news-content p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+    .cta { padding: 72px 0; color: #fff; background: var(--green); }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta h2 { max-width: 610px; margin: 0; font-family: var(--serif); font-size: clamp(30px, 4vw, 43px); font-weight: 400; line-height: 1.2; }
+    .cta p { margin: 12px 0 0; color: #d9e7de; font-size: 13px; }
+    .cta .button { flex-shrink: 0; color: var(--green-dark); background: var(--lime); }
+
+    footer { padding: 54px 0 22px; color: #d8e2dc; background: #0b211c; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 38px; padding-bottom: 38px; }
+    .footer-brand { color: #fff; }
+    .footer-brand p { max-width: 280px; margin: 17px 0 0; color: #aebdb4; font-size: 12px; line-height: 1.8; }
+    .footer-col h4 { margin: 0 0 15px; color: #fff; font-size: 12px; letter-spacing: .7px; }
+    .footer-col a, .footer-col p { display: block; margin: 10px 0; color: #aebdb4; font-size: 12px; }
+    .footer-col a:hover { color: var(--lime); }
+    .copyright { display: flex; justify-content: space-between; gap: 20px; padding-top: 19px; border-top: 1px solid rgba(255,255,255,.13); color: #93a59a; font-size: 10px; }
+    .copyright p { margin: 0; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .about-grid, .research-layout { gap: 38px; }
+      .program-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 36px, 540px); }
+      .topbar-inner { height: 34px; }
+      .topbar-inner > p { font-size: 10px; }
+      .top-links { display: none; }
+      .nav-inner { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 70px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 18px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 20px rgba(20,40,28,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 3px; }
+      .nav-links .nav-cta { margin-top: 7px; padding: 13px; text-align: center; }
+      .hero, .hero-content { min-height: 540px; }
+      .hero:before { background-image: linear-gradient(90deg,rgba(8,30,24,.96),rgba(8,30,24,.72)),url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80"); }
+      .hero-content { width: min(100% - 36px, 540px); }
+      .hero-copy { padding: 70px 0 90px; }
+      h1 { letter-spacing: -1.7px; }
+      .hero-copy > p { font-size: 14px; }
+      .hero-note { right: 0; bottom: 23px; font-size: 9px; }
+      .notice-inner { align-items: flex-start; flex-wrap: wrap; gap: 8px 14px; padding: 15px 0; }
+      .notice-label { font-size: 10px; }
+      .notice-text { flex-basis: 100%; order: 2; font-size: 12px; }
+      .notice a { margin-left: auto; font-size: 10px; }
+      .section { padding: 68px 0; }
+      .about-grid, .research-layout { grid-template-columns: 1fr; }
+      .about-visual { min-height: 300px; margin-right: 10px; }
+      .about-copy { order: -1; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .stat { padding: 16px 8px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.15); }
+      .stat strong { font-size: 31px; }
+      .heading-row { display: block; }
+      .heading-row > .text-link { margin: 0 0 30px; }
+      .program-grid, .news-grid { grid-template-columns: 1fr; }
+      .program-card { min-height: 0; }
+      .research-image { min-height: 280px; }
+      .news-image { height: 205px; }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+      .footer-grid { gap: 28px 20px; }
+      .copyright { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <p>Rajshahi University of Engineering &amp; Technology</p>
+      <div class="top-links">
+        <a href="#news">Notices</a>
+        <a href="#contact">Contact</a>
+        <a href="#programs">RUET Portal ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="RUET CSE home">
+        <span class="crest" aria-hidden="true">CSE</span>
+        <span class="brand-copy"><strong>RUET CSE</strong><span>COMPUTER SCIENCE &amp; ENGINEERING</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#programs">Academics</a>
+        <a href="#research">Research</a>
+        <a href="#news">News &amp; Notices</a>
+        <a class="nav-cta" href="#contact">Join our community ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">Curiosity meets computation</span>
+          <h1>Build what<br>comes <em>next.</em></h1>
+          <p>At RUET's Department of Computer Science &amp; Engineering, we turn bold questions into thoughtful technology — and curious students into tomorrow's innovators.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#programs">Explore our programs <span>→</span></a>
+            <a class="button button-quiet" href="#about">Discover RUET CSE <span>↗</span></a>
+          </div>
+        </div>
+        <div class="hero-note">A community of makers, thinkers &amp; problem-solvers</div>
+      </div>
+    </section>
+
+    <section class="notice" aria-label="Latest announcement">
+      <div class="wrap notice-inner">
+        <span class="notice-label">✳ &nbsp;On the radar</span>
+        <span class="notice-text">CSE department announcements, academic updates and upcoming events — all in one place.</span>
+        <a href="#news">View all notices&nbsp; →</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-visual">
+          <span class="visual-caption">Curiosity, collaboration, and a little bit of code.</span>
+        </div>
+        <div class="about-copy">
+          <div class="section-heading">
+            <span class="eyebrow">A little about us</span>
+            <h2>Ideas are just the beginning.</h2>
+            <p>We make space for the people who want to understand how things work — and imagine how they could work better.</p>
+          </div>
+          <p>Rooted in the vibrant academic community of Rajshahi University of Engineering &amp; Technology, the Department of CSE brings together students, educators, and researchers around one shared passion: using computing to solve meaningful problems.</p>
+          <p>From foundational theory to emerging technologies, we learn by asking better questions, building together, and staying open to what comes next.</p>
+          <a class="text-link" href="#programs">Get to know the department <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Department at a glance">
+      <div class="wrap stats-grid">
+        <div class="stat"><strong>2001</strong><span>Building since</span></div>
+        <div class="stat"><strong>4 yrs</strong><span>Undergraduate journey</span></div>
+        <div class="stat"><strong>∞</strong><span>Questions to explore</span></div>
+        <div class="stat"><strong>1</strong><span>Curious community</span></div>
+      </div>
+    </section>
+
+    <section class="section programs" id="programs">
+      <div class="wrap">
+        <div class="heading-row">
+          <div class="section-heading">
+            <span class="eyebrow">Learn by doing</span>
+            <h2>Find your next big question.</h2>
+            <p>Start with strong fundamentals. Follow your curiosity into the parts of computing that excite you most.</p>
+          </div>
+          <a class="text-link" href="#contact">Explore academics <span>→</span></a>
+        </div>
+        <div class="program-grid">
+          <article class="program-card">
+            <div class="program-icon" aria-hidden="true">⌘</div>
+            <h3>Computer Science</h3>
+            <p>Explore algorithms, theory, and the ideas that make computation possible.</p>
+            <a class="card-arrow" href="#contact">Explore the field&nbsp; →</a>
+          </article>
+          <article class="program-card">
+            <div class="program-icon" aria-hidden="true">◈</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Ask how machines can learn, reason, and help us see familiar problems differently.</p>
+            <a class="card-arrow" href="#contact">Explore the field&nbsp; →</a>
+          </article>
+          <article class="program-card">
+            <div class="program-icon" aria-hidden="true">⌘</div>
+            <h3>Software Engineering</h3>
+            <p>Design and build dependable software for real people and real-world needs.</p>
+            <a class="card-arrow" href="#contact">Explore the field&nbsp; →</a>
+          </article>
+          <article class="program-card">
+            <div class="program-icon" aria-hidden="true">⌁</div>
+            <h3>Networks &amp; Security</h3>
+            <p>Understand the connected systems that keep our digital world moving.</p>
+            <a class="card-arrow" href="#contact">Explore the field&nbsp; →</a>
+          </article>
+          <article class="program-card">
+            <div class="program-icon" aria-hidden="true">▦</div>
+            <h3>Data &amp; Analytics</h3>
+            <p>Turn complex data into clearer insights, better decisions, and new discoveries.</p>
+            <a class="card-arrow" href="#contact">Explore the field&nbsp; →</a>
+          </article>
+          <article class="program-card">
+            <div class="program-icon" aria-hidden="true">⌬</div>
+            <h3>Systems &amp; Computing</h3>
+            <p>Get hands-on with the architecture and infrastructure behind modern computing.</p>
+            <a class="card-arrow" href="#contact">Explore the field&nbsp; →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="wrap research-layout">
+        <div class="research-image" role="img" aria-label="Abstract connected digital world"></div>
+        <div>
+          <div class="section-heading">
+            <span class="eyebrow">Research &amp; discovery</span>
+            <h2>Big challenges need fresh thinking.</h2>
+            <p>Our research community explores the technologies and ideas shaping a more connected, capable future.</p>
+          </div>
+          <div class="research-list">
+            <div class="research-item"><span>Artificial intelligence &amp; machine learning</span><span>↗</span></div>
+            <div class="research-item"><span>Data science &amp; intelligent systems</span><span>↗</span></div>
+            <div class="research-item"><span>Networks, security &amp; privacy</span><span>↗</span></div>
+            <div class="research-item"><span>Software, systems &amp; computing</span><span>↗</span></div>
+          </div>
+          <a class="text-link" href="#contact">Meet our research community <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news" id="news">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Around the department</span>
+          <h2>What we're talking about.</h2>
+          <p>Catch up on the conversations, ideas, and events that bring the RUET CSE community together.</p>
+        </div>
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-image one" role="img" aria-label="Students collaborating on a laptop"></div>
+            <div class="news-content"><span class="news-date">Department life · Update</span><h3>New ideas start with a conversation.</h3><p>Meet the student community making room for collaboration, creativity, and learning beyond the classroom.</p></div>
+          </article>
+          <article class="news-card">
+            <div class="news-image two" role="img" aria-label="A group of people meeting around a table"></div>
+            <div class="news-content"><span class="news-date">Events · Community</span><h3>Make, share, and learn together.</h3><p>From peer-led sessions to campus gatherings, there is always something happening around CSE.</p></div>
+          </article>
+          <article class="news-card">
+            <div class="news-image three" role="img" aria-label="A student exploring technology"></div>
+            <div class="news-content"><span class="news-date">Academics · Notice</span><h3>Your next chapter starts here.</h3><p>Find a starting point for department updates, academic information, and what to explore next.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="wrap cta-inner">
+        <div><h2>Have a question? Let's figure it out together.</h2><p>Curious about RUET CSE? Reach out and start a conversation.</p></div>
+        <a class="button" href="mailto:cse@ruet.ac.bd">Get in touch&nbsp; ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home"><span class="crest" aria-hidden="true">CSE</span><span class="brand-copy"><strong>RUET CSE</strong><span>COMPUTER SCIENCE &amp; ENGINEERING</span></span></a>
+          <p>Curiosity meets computation at the Department of Computer Science &amp; Engineering, RUET.</p>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><a href="#about">About the department</a><a href="#programs">Academics</a><a href="#research">Research</a><a href="#news">News &amp; notices</a></div>
+        <div class="footer-col"><h4>Find us</h4><p>RUET, Kazla<br>Rajshahi-6204, Bangladesh</p><a href="mailto:cse@ruet.ac.bd">cse@ruet.ac.bd</a></div>
+        <div class="footer-col"><h4>Quick links</h4><a href="#programs">Academic programs ↗</a><a href="#news">Department notices ↗</a><a href="https://www.ruet.ac.bd/">RUET website ↗</a></div>
+      </div>
+      <div class="copyright"><p>© 2025 RUET CSE · A department demo website</p><p>Designed for curious minds.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+  </script>
+</body>
+</html>
